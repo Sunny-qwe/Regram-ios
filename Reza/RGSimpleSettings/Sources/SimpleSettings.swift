@@ -268,6 +268,7 @@ public class RGSimpleSettings {
         case downloadSpeedBoost
         case mediaLoadingExperiment
         case showMediaMetadata // MARK: Regram — "Media Info" in the photo/video viewer menu
+        case showFullFileNames // MARK: Regram — full file names in chat, no middle truncation
         case defaultVideoQuality // MARK: Regram
         case bottomTabStyle
         case rememberLastFolder
@@ -532,6 +533,7 @@ public class RGSimpleSettings {
         Keys.downloadSpeedBoost.rawValue: DownloadSpeedBoostValues.none.rawValue,
         Keys.mediaLoadingExperiment.rawValue: RGMediaLoadingPolicy.enabledByDefault,
         Keys.showMediaMetadata.rawValue: true,
+        Keys.showFullFileNames.rawValue: true,
         Keys.defaultVideoQuality.rawValue: RGVideoQualityPreference.automatic.rawValue,
         Keys.rememberLastFolder.rawValue: false,
         Keys.bottomTabStyle.rawValue: BottomTabStyleValues.telegram.rawValue,
@@ -821,6 +823,10 @@ public class RGSimpleSettings {
     // MARK: Regram — offer "Media Info" (resolution, codec, bitrate…) in the photo/video viewer menu.
     @UserDefault(key: Keys.showMediaMetadata.rawValue)
     public var showMediaMetadata: Bool
+
+    // MARK: Regram — show complete file names in chat (multi-line, never ellipsized).
+    @UserDefault(key: Keys.showFullFileNames.rawValue)
+    public var showFullFileNames: Bool
 
     @UserDefault(key: Keys.defaultVideoQuality.rawValue)
     public var defaultVideoQuality: String {

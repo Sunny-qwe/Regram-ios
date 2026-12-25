@@ -512,6 +512,8 @@ Matching is case-insensitive.";
 
 /* MARK: Regram — media information in the photo/video viewer */
 "MediaMetadata.Setting" = "Show Media Info";
+"FileName.Full.Setting" = "Show Full File Names";
+"FileName.Full.Setting.Notice" = "Show complete file names for all files in chat, wrapping to multiple lines instead of truncating with an ellipsis.";
 "MediaMetadata.Setting.Notice" = "Adds \"Media Info\" to the photo and video viewer menu: resolution, file size, duration, frame rate, bitrate and codec, read from the downloaded file.";
 "MediaMetadata.MenuItem" = "Media Info";
 "MediaMetadata.Title" = "Media Info";

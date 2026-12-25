@@ -477,6 +477,8 @@
 
 /* MARK: Regram — media information in the photo/video viewer */
 "MediaMetadata.Setting" = "显示媒体信息";
+"FileName.Full.Setting" = "完整显示文件名";
+"FileName.Full.Setting.Notice" = "聊天中的所有文件都完整显示文件名，过长时换行，不再用省略号截断。";
 "MediaMetadata.Setting.Notice" = "在图片和视频查看器的菜单中加入“媒体信息”，显示从已下载文件中读取的分辨率、大小、时长、帧率、码率和编码。";
 "MediaMetadata.MenuItem" = "媒体信息";
 "MediaMetadata.Title" = "媒体信息";

@@ -890,7 +890,9 @@ public final class ChatMessageInteractiveFileNode: ASDisplayNode {
                 
                 let streamingProgressDiameter: CGFloat = 20.0
                 
-                let (titleLayout, titleApply) = titleAsyncLayout(TextNodeLayoutArguments(attributedString: titleString, backgroundColor: nil, maximumNumberOfLines: hasThumbnail && !isCompactThumbnail ? 2 : 1, truncationType: .middle, constrainedSize: textConstrainedSize, alignment: .natural, cutout: nil, insets: UIEdgeInsets()))
+                // MARK: Regram — optionally wrap the complete file name over as many lines as it needs.
+                let showFullFileName = RGSimpleSettings.shared.showFullFileNames && !isVoice
+                let (titleLayout, titleApply) = titleAsyncLayout(TextNodeLayoutArguments(attributedString: titleString, backgroundColor: nil, maximumNumberOfLines: showFullFileName ? 0 : (hasThumbnail && !isCompactThumbnail ? 2 : 1), truncationType: .middle, constrainedSize: textConstrainedSize, alignment: .natural, cutout: nil, insets: UIEdgeInsets()))
                 let (descriptionLayout, descriptionApply) = descriptionAsyncLayout(TextNodeLayoutArguments(attributedString: descriptionString, backgroundColor: nil, maximumNumberOfLines: 1, truncationType: .middle, constrainedSize: textConstrainedSize, alignment: .natural, cutout: nil, insets: UIEdgeInsets()))
                 
                 let isViewOnceMessage = isVoice && arguments.message.minAutoremoveOrClearTimeout == viewOnceTimeout
@@ -1203,7 +1205,7 @@ public final class ChatMessageInteractiveFileNode: ASDisplayNode {
                 return (minLayoutWidth, { [weak self] boundingWidth in
                     let titleAndDescriptionHeight = titleLayout.size.height - 1.0 + descriptionLayout.size.height
                     
-                    let normHeight: CGFloat
+                    var normHeight: CGFloat
                     // A compact preview is a row like any other file's: its text centres on the 44pt icon.
                     if hasThumbnail && !isCompactThumbnail {
                         if arguments.isAttachedContentBlock {
@@ -1213,6 +1215,10 @@ public final class ChatMessageInteractiveFileNode: ASDisplayNode {
                         }
                     } else {
                         normHeight = 44.0
+                    }
+                    // MARK: Regram — a wrapped full file name grows the row instead of clipping.
+                    if showFullFileName {
+                        normHeight = max(normHeight, titleAndDescriptionHeight)
                     }
                     let titleFrame = CGRect(origin: CGPoint(x: controlAreaWidth, y: floor((normHeight - titleAndDescriptionHeight) / 2.0)), size: titleLayout.size)
                     
@@ -1226,7 +1232,8 @@ public final class ChatMessageInteractiveFileNode: ASDisplayNode {
                     var fittedLayoutSize: CGSize
                     if hasThumbnail && !isCompactThumbnail {
                         let textSizes = titleFrame.union(descriptionFrame).size
-                        fittedLayoutSize = CGSize(width: textSizes.width + controlAreaWidth, height: 59.0)
+                        // MARK: Regram — keep the fixed preview height unless a full file name needs more.
+                        fittedLayoutSize = CGSize(width: textSizes.width + controlAreaWidth, height: showFullFileName ? max(59.0, descriptionFrame.maxY) : 59.0)
                     } else if isVoice {
                         fittedLayoutSize = CGSize(width: minLayoutWidth, height: 38.0)
                     } else {

@@ -155,6 +155,7 @@ public enum RGSettingsCatalog {
         .init("settings.media", "mediaLoadingExperiment", "Settings.MediaLoadingExperiment"),
         .init("settings.media", "defaultVideoQuality", "Settings.DefaultVideoQuality"),
         .init("settings.media", "showMediaMetadata", "MediaMetadata.Setting"),
+        .init("settings.media", "showFullFileNames", "FileName.Full.Setting", keywords: "file name full complete truncation 文件名 完整显示 省略号"),
         .init("settings.messageActions", "sendWithReturnKey", "Settings.SendWithReturnKey"),
         .init("settings.stickers", "forceEmojiTab", "Settings.ForceEmojiTab"),
         .init("settings.stickers", "defaultEmojisFirst", "Settings.DefaultEmojisFirst"),
